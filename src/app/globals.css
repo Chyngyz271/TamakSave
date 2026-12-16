@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #1c1917;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@keyframes sheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes toast { from { opacity: 0; transform: translateY(-12px) scale(.97); } to { opacity: 1; transform: none; } }
+.animate-sheet { animation: sheet .32s cubic-bezier(.2,.9,.3,1); }
+.animate-fade { animation: fade .2s ease-out; }
+.animate-toast { animation: toast .35s cubic-bezier(.2,.9,.3,1); }
+
+/* ---------- Pitch deck ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(6deg); } }
+@keyframes blob { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.12); } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rv { opacity: 0; animation: rise .75s cubic-bezier(.2,.9,.3,1) forwards; animation-delay: var(--d, 0s); }
+.rv-pop { opacity: 0; animation: pop .7s cubic-bezier(.2,.9,.3,1) forwards; animation-delay: var(--d, 0s); }
+.slide-in { animation: slideIn .5s ease-out; }
+.floaty { animation: floaty 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.blob { animation: blob 14s ease-in-out infinite; }
+.dash-flow { stroke-dasharray: 10 10; animation: dash 1.2s linear infinite; }
+.grow-x { transform-origin: left; transform: scaleX(0); animation: grow 1.4s cubic-bezier(.2,.9,.3,1) forwards; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .rv, .rv-pop, .slide-in, .grow-x { animation: none; opacity: 1; transform: none; }
+  .floaty, .blob, .dash-flow { animation: none; }
+}
